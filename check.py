@@ -63,6 +63,12 @@ def check() -> dict:
             pass
         page.wait_for_timeout(3000)
         result = page.evaluate(JS_CHECK, KEYWORD)
+        if not result.get("found"):
+            # เก็บข้อมูลไว้ดูว่าหน้าเว็บที่ได้เป็นอะไร (เช่น ถูกบล็อก)
+            result["debug_title"] = page.title()
+            result["debug_url"] = page.url
+            result["debug_text"] = page.evaluate("document.body.innerText.slice(0, 500)")
+            page.screenshot(path="debug.png", full_page=False)
         browser.close()
         return result
 
